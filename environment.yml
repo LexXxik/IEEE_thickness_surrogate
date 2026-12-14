@@ -14,3 +14,12 @@ dependencies:
   - matplotlib=3.11
   - pyvista=0.49   # read the .vtu meshes
   - ipykernel=7.4   # run the notebooks in VS Code / Jupyter
+  - jinja2=3.1   # pandas Styler: highlighted tables
+  - pip
+  - pip:
+      # PyTorch (GPU build) and the rtdl networks: "rtdl" itself needs numpy<2 and torch<2,
+      # so its successor rtdl_revisiting_models (same models) is used instead.
+      # CUDA 12.6 runs on the current NVIDIA driver (553.05, up to CUDA 12.4): torch 2.15 needs CUDA 13.2
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.14.1+cu126
+      - rtdl_revisiting_models==0.0.2
